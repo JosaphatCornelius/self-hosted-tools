@@ -1,0 +1,25 @@
+services:
+  vikunja:
+    image: vikunja/vikunja:2.9.1
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: ${APP_URL}
+      VIKUNJA_SERVICE_SECRET: ${APP_SECRET}
+      VIKUNJA_DATABASE_HOST: ${DB_HOST}
+      VIKUNJA_DATABASE_PASSWORD: ${DB_PASSWORD}
+      VIKUNJA_DATABASE_TYPE: postgres
+      VIKUNJA_DATABASE_USER: ${DB_USERNAME}
+      VIKUNJA_DATABASE_DATABASE: vikunja
+    # ports:
+    #   - 3456:3456
+    volumes:
+      - ./files:/app/vikunja/files
+    restart: unless-stopped
+    networks:
+      - apisix_frontend
+      - database_net
+
+networks:
+  apisix_frontend:
+    external: true
+  database_net:
+    external: true
